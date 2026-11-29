@@ -1,9 +1,27 @@
 #pragma once
 
+//    _   _  ___  ____  _____ ____
+//   | | | |/ _ \|  _ \| ____/ ___|
+//   | |_| | | | | | | |  _| \___ \
+//   |  _  | |_| | |_| | |___ ___) |
+//   |_| |_|\___/|____/|_____|____/
+//
+//   Header only Ordinary Differential Equation Solver
+//
+//   Developed by: Jachym Smid
+//   !! No generative AI was used to make this library !!
+//   Spreading the library is permitted
+//
+
+#include "omp.h"
 #include <functional>
 #include <iostream>
 #include <vector>
 
+/**
+ * @struct InitialCondition
+ * @brief  Simple tuple holding the initial condition data.
+ */
 struct InitialCondition {
   float point;
   float value;
@@ -12,13 +30,10 @@ struct InitialCondition {
 template <class RealNumber = float> struct Euler {
 
   // todo: initializer
-  Euler(std::vector<RealNumber> &data_) : data(data_) {};
+  Euler(std::vector<RealNumber> &data_) : data(data_) {}
 
   // integration step
   RealNumber step;
-
-  // integration final time
-  RealNumber end_time;
 
   // data object
   std::vector<RealNumber> &data;
@@ -39,14 +54,17 @@ template <class RealNumber = float> struct Euler {
                  "initial condition: "
               << initial_condition.value
               << "\n\t"
-                 "data size: "
-              << data.size() << '\n';
+                 "start time: "
+              << initial_condition.point
+              << "\n\t"
+                 "final time: "
+              << initial_condition.point + step * data.size() << '\n';
 #endif
 
     data[0] = initial_condition.value;
     float t = 0;
 
-#if OPENMP
+#ifdef _OPENMP
 #pragma omp parallel for
 #endif
     for (int i = 1; i < data.size(); i++) {

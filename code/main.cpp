@@ -1,20 +1,34 @@
 #include "solvers.h"
+#include <cstdlib>
+#include <fstream>
 #include <iostream>
 
 int main() {
 
-   // todo: cli arguments handler
-   //  - --graph : execute a python script
-   //  - --o 'string' : path to output dir 
-   //  - --parallel : execute with openmp
-   //  - --cores : number of cores for parallel computation
-   //  - --test : test convergence
+  // todo: cli arguments handler
+  //  - --graph : execute a python script
+  //  - --o 'string' : path to output dir
+  //  - --parallel : execute with openmp (can this even be done?)
+  //  - --threads=int : set the number of threads
+  //  - --cores : number of cores for parallel computation
+  //  - --test : test convergence
 
-   // --
-   // define parameters
-   // --
+#ifdef _OPENMP
+   omp_set_num_threads(4);
 
-  constexpr float value = 2.0F;
+#pragma omp parallel
+  {
+     if (omp_get_thread_num() == 1)
+     {
+       std::cout << "OpenMP using: " << omp_get_num_threads() << " threads\n";
+     }
+  }
+#endif
+  // --
+  // define parameters
+  // --
+
+  constexpr float value = 1.0F;
   constexpr float point = 0.0F;
 
   // do I need end time? the data vector is supplied, so I know its size
@@ -22,7 +36,8 @@ int main() {
   constexpr float T = 1.0F;
   constexpr float h = 0.01;
 
-  std::vector<float> data(100);
+  constexpr int data_size = (int)(T - point) / h;
+  std::vector<float> data(data_size);
 
   // --
   // define the solver
@@ -32,8 +47,7 @@ int main() {
   euler_solver.initial_condition.point = point;
   euler_solver.initial_condition.value = value;
   euler_solver.step = h;
-  euler_solver.end_time = T;
-  euler_solver.rhs = [](float t, float x) { return t; };
+  euler_solver.rhs = [](float t, float x) { return -2 * t * x; };
 
   // --
   // solve the problem
@@ -45,9 +59,16 @@ int main() {
   // output
   // --
 
+  std::ofstream file;
+  file.open("data.dat");
+
+  file << point << " " << T << " " << h << '\n';
+
   for (int i = 0; i < data.size(); i++) {
-    std::cout << data[i] << '\n';
+    file << data[i] << '\n';
   }
+
+  file.close();
 
   return 0;
 }
