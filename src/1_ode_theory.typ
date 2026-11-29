@@ -458,10 +458,10 @@ lim_(h arrow.r 0) e_n/eta(h) = 1.
 $
 ]
 
-#definition[Local approximation error][
-The local approximation error $L(y,h)$ is an error we would make if we plugged into the #ref(<general_method>, supplement: "formula") exact values and computed one step. We write
+#definition[Local truncation error][
+The local truncation error $tau(y,h)$ is an error we would make if we plugged into the #ref(<general_method>, supplement: "formula") exact values and computed one step. We write
 $
-L(y,h) := y(x+h) - y(x) - h Phi (x, y(x), h).
+tau_(i+1)(y,h) := (y(x_(i+1)) - y(x_i))/h - Phi (x_i, y(x_i), h).
 $
 ]
 
@@ -529,9 +529,13 @@ $
 #definition[Stability][]
 
 #definition[Consistence][
-We say, that a one-step method for the @first_order_ode  is consitent if
+We say, that a one-step method for the @first_order_ode  is consitent (the discretization reflects the original equation) if
 $
-Phi(x,y,0) = f(x,y), quad x in chevron.l a,b chevron.r, thick y in RR^n
+Phi(x,y,0) = f(x,y), quad x in chevron.l a,b chevron.r, thick y in RR^n,
+$
+or equally if the local truncation error approaches zero with the integration step tending to zero
+$
+tau_i arrow.r 0 " as " h arrow.r 0 quad forall i.
 $
 ]
 
