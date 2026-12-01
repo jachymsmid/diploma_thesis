@@ -10,7 +10,7 @@
   kind: "definition",
 )
 #let (theorem,) = frames(
-  theorem: ("Theorem",gray),
+  theorem: ("Theorem",black),
   kind: "theorem",
 )
 #let (corollary,) = frames(
@@ -19,7 +19,7 @@
 )
 // proof setup to add qed at the end of every proof
 #let (proof: _raw-proof,) = frames(
-  proof: ("Proof", gray),
+  proof: ("Proof", white),
   kind: "proof",
 )
 
@@ -45,7 +45,7 @@
   kind: "remark",
 )
 #let (lemma,) = frames(
-  lemma: ("Lemma",gray),
+  lemma: ("Lemma",black),
   kind: "lemma",
 )
 
