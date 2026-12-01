@@ -62,7 +62,9 @@ $u_n = u(t_n)$ - exact solution evaluated at node $t_n$\
 
 // todo: divide manuscript into multiple files
 
-#include("src/1_ode_theory.typ")
-#include("src/2_ode_dgm.typ")
+#include("chapters/1_ode_theory.typ")
+#include("chapters/2_numerical_ode.typ")
+#include("chapters/3_dgm_ode.typ")
+#include("chapters/4_reconstruction.typ")
 
 

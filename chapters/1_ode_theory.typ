@@ -9,7 +9,7 @@
 // definitions, theorems, ...
 #show: setup-frames
 
-= Methods for solving ODEs (initial value problems)
+= Theory for Ordinary differential equations 
 
 Befor anything we have to state what problems we are going to be trying to solve. We will focus on solving ordinary differential equations with initial condition. As an initial value problem for a system of first order ODEs
 #numbered_eq($
@@ -61,19 +61,7 @@ but the generalization to a system is usally simple.
 
 == Solution existence and uniqueness
 
-To prove existence and uniqueness of a solution for the initial value problem we have to first define some terms.
-
-#theorem[Picard-Lindelöf][
-Consider the initial value problem
-$
-y^' = f(y(x),x),\
-y(x_0) = eta,
-$
-where $f: RR^n times I mapsto RR^n$, $I subset.eq RR$ is an open interval containing $x_0$, and $eta in RR^n$. And assume that $f$ is continuous and L-Lipschitz in the first argument.
-Then there exists $delta > 0$ such that there is a unique solution to the initial value problem
-on the interval $chevron.l -delta, delta chevron.r .$]
-
-For the proof of this theorem we need some knowledge base. Let us state some definitions, lemmas and theorems.
+To prove existence and uniqueness of a solution for the initial value problem we have to first define some terms and state some theorems/lemmas.
 
 #theorem[][
 The metric space of continuous functions equipped with the usual metric $(cal(C)(chevron.l a,b chevron.r), varrho)$ is Cauchy complete.
@@ -174,7 +162,17 @@ Let $x_0 in X$ be a fixed point of $T.$ We claim that ${T^n (x)}$ converges to a
   $
 ]
 
-#proof[Picard-Lindelof theorem][
+#theorem[Picard-Lindelöf][
+Consider the initial value problem
+$
+y^' = f(y(x),x),\
+y(x_0) = eta,
+$
+where $f: RR^n times I mapsto RR^n$, $I subset.eq RR$ is an open interval containing $x_0$, and $eta in RR^n$. And assume that $f$ is continuous and L-Lipschitz in the first argument.
+Then there exists $delta > 0$ such that there is a unique solution to the initial value problem
+on the interval $chevron.l -delta, delta chevron.r .$]
+
+#proof[][
 Rewrite the equation into its integral form
 $
 y(x)-y(x_0) = integral_(x_0)^x f(y(s), s) dif s,
@@ -293,7 +291,144 @@ Moreover evaluating $y$ at $x_0$ gives $y(x_0) = eta$, thus the IVP is equivalen
   Thus $y$ solves the original IVP and because the fixed point is unique the solution is also unique on the interval $D = chevron.l x_0-delta, x_0+delta chevron.r.$
 ]
 
-#theorem[Global existence and uniqueness][]
+#theorem[Global existence and uniqueness][
+If the conditions of the Picard-Lindelof theorem are satisfied, then there exists a unique solution on the whole interval $I.$ 
+]
+
+#proof[][
+In the proof of the Picard-Lindelof theorem we chose $D = chevron.l x_0 - delta, x_0+delta chevron.r$ and defined
+$
+X = cal(C)(D, RR^n),\
+T y = eta + integral_(x_0)^x f(y(s),s) dif s.
+$
+We established the bound
+$
+norm(T y - T z)_infinity lt.eq L delta norm(y -z)_infinity.
+$
+To use the Banach theorem we required $L delta < 1$. But this restricts our interval $D$ on which the solution exists. We would like to get rid of this restriction.
+
++ Solution existence on an arbitrary compact interval
+
+  Let $J = chevron.l a, b chevron.r, quad a lt.eq x_0 lt.eq b.$
+
+  Consider
+  $
+  X = cal(C)(J, RR^n),\
+  T y = eta + integral_(x_0)^x f(y(s), s) dif s.
+  $
+  The operator $T$ stays well defined on $X$ by the same argument used in the local existence proof.
+
+  + Equip $X$ with a weighted supremum norm
+
+    Define the weighted supremum norm
+    $
+    norm(y(x))_alpha = max_(x in J)(e^(-alpha abs(x - x_0)) norm(y(x))), quad alpha > L.
+    $
+    For any arbitrary $y,z in X$ it holds that
+    $
+    norm(y-z)_alpha = max_(x in J) e^(-alpha abs(x_0-x)) norm(y-z),
+    $
+    and for every $x in J$
+    $
+    e^(-alpha abs(x_0-x)) norm(y-z) lt.eq norm(y-z)_alpha\
+    norm(y-z) lt.eq e^(alpha abs(x_0-x)) norm(y-z)_alpha.
+    $
+
+    + Show that $(X, norm(dot.op)_alpha)$ is complete
+
+      Define
+      $
+      R := max_(x in J) abs(x_0 - x).
+      $
+      For every $x in J$ it holds that
+      $
+      e^(-alpha R) lt.eq e^(-alpha abs(x-x_0)) lt.eq 1.
+      $
+      Therefore
+      $
+      e^(-alpha R) norm(y) lt.eq e^(-alpha abs(x-x_0)) norm(y) lt.eq norm(y).
+      $
+      Taking the maximum
+      $
+      max_(x in J) e^(-alpha R) norm(y) lt.eq max_(x in J) e^(-alpha abs(x-x_0)) norm(y) lt.eq max_(x in J) norm(y)\
+      e^(-alpha R) norm(y)_infinity lt.eq norm(y)_alpha lt.eq norm(y)_infinity.
+      $
+      Thus the norms $norm(dot.op)_infinity$ and $norm(dot.op)_alpha$ are equivalent. And because completeness is preserved under norm equivalence, the normed space $(X, norm(dot.op)_alpha)$ is complete.
+
+    + $T$ is a contraction under $norm(dot.op)_alpha$
+
+      Take arbitrary $y,z in X.$ Then
+      $
+      T y - T z = integral_(x_0)^x f(y,s) - f(z,s) dif s.
+      $
+      Taking a norm of the expression
+      $
+      norm(T y - T z) = norm(integral_(x_0)^x f(y,s) - f(z,s) dif s) lt.eq\
+      lt.eq integral_(min(x_0,x))^(max(x_0,x)) norm(f(y,s) - f(z,s)) dif s lt.eq\
+      lt.eq L integral_(min(x_0,x))^(max(x_0,x)) norm(y-z) dif s\
+      lt.eq L integral_(min(x_0,x))^(max(x_0,x)) e^(alpha abs(x_0 - s)) norm(y-z)_alpha dif s=\
+      = L norm(y-z)_alpha integral_(min(x_0,x))^(max(x_0,x)) e^(alpha abs(x_0 - s)) dif s=\
+      = L norm(y-z)_alpha (e^(alpha abs(x_0-x))-1)/alpha= L/alpha norm(y-z)_alpha (e^(alpha abs(x_0-x))-1).\
+      $
+      Multiplying by $e^(-alpha abs(x_0-x))$
+      $
+      e^(-alpha abs(x_0-x)) norm(T y - T z) lt.eq L/alpha norm(y-z)_alpha (1 - e^(-alpha abs(x_0-x))).
+      $
+      Taking the maximum
+      $
+      max_(x in J) e^(-alpha abs(x_0-x)) norm(T y - T z) lt.eq max_(x in J) L/alpha norm(y-z)_alpha (1 - e^(-alpha abs(x_0-x)))\
+      norm(T y - T z)_alpha lt.eq gamma norm(y -z), quad gamma := L/alpha max_(x in J) (1- e^(-alpha abs(x_0-x))) < 1.
+      $
+      Thus $T$ is a contraction.
+
+  For every $J subset I$ containing $x_0$ there exists a unique solution to the IVP by the same argument used in the local existence proof.
+
++ Solution existence on $I$
+  
+  Take $I subset.eq RR$ and choose
+  $
+  J_1 subset J_2 subset ... subset I,
+  $
+  such that
+  $
+  union.big_k^infinity J_k = I quad "and" quad forall k in NN : x_0 in J_k.
+  $
+  Denote by $y_k$ the solution on $J_k.$ By uniqueness of the solutions
+  $
+  y_k = y_m quad "on" J_k inter J_m.
+  $
+  Define the global solution
+  $
+  y(x) = y_k (x), quad x in J_k
+  $
+
+  + Show that $y$ solves the IVP
+    
+    Choose $x^* in I$, we can find $k$ such that $x^* in J_k$ on a neighbourhood of $x^*$ the functions $y$ and $y_k$ coincide
+    $
+    y(x) = y_k (x) quad forall x in U_delta (x^*).
+    $
+    Therefore
+    $
+    y^' = y_k^' = f(y(x), x) = f(y_k (x),x),\
+    y(x_0) = y_k (x_0) = eta.
+    $
+    But because $x^*$ was chosen arbitrarily the function $y(x)$ solves the IVP for any $x in I.$
+
+  + Show that $y$ is unique
+
+    Let $y,z in X$ be solutions to the IVP on the interval $I.$ We know that
+    $
+    y bar.v_J_k = z bar.v_J_k quad forall k in NN.
+    $
+    But since $limits(union.big)_k J_k = I$
+    $
+    y(x) = z(x) quad forall x in I.
+    $
+
+The function $y(x)$ is thus a unique global solution to the IVP.
+
+]
 
 #lemma[][
 Suppose a function $f(y,x),$ where $f: RR^n times RR mapsto RR^n$.
@@ -335,237 +470,5 @@ Since the points $x, y_1, y_2$ were chosen arbitrarily and $L$ is independent of
 $
 norm(f(y_1, x) - f(y_2, x)) lt.eq L norm(y_2 - y_1).
 $
-
 ]
-
-
-
-== General one-step method
-
-The methods we are focusing on are discrete one step methods. Meaning we are solving the equations on a finite set of points $x_n, n = 0,1,...,N$ inside the interval $chevron.l a,b chevron.r$ spaced with the integration step $h_n > 0$, that need not be constant.
-The discretization then looks like
-$
-x_n = x_(n-1) + h_n , quad  n = 0,1,...,N " such that " x_0 = a " and " x_N = b.
-$
-For simplicity we will usually use constant integration step $forall i (h_i = h)$, then the discretization gets simplified to
-$
-x_n = a + n h, quad n = 0,1,...,N " such that " x_0 = a " and " x_N = b.
-$
-
-Denote by $y_n$ the approximate solution at point $x_n$. We compute every consequent $y_n$ using the reccurent formula
-#numbered_eq($
-y_(n+1) = y_n + h Phi(x_n, y_n, h).
-$)<general_method>
-
-#definition[Total approximation error][
-Let $y$ be the exact solution and $y_n$ be the approximate numerical solution in the node $x_n$. Total approximation error is defined as
-$
-e_n = y_n - y(x_n).
-$]
-
-The only free parameter in a one-step method is the integration step $h$, we would like to express the error as a function of $h.$
-
-#definition[Error estimate][
-Let $e_n$ be the total approximation error at node $x_n$ and $psi$ a positive real valued function. We say that $psi$ is an error estimate if it holds that
-$
-abs(e_n) lt.eq psi(h) " and " lim_(h arrow.r 0) psi = 0.
-$
-]
-
-#definition[Convergence][
-Suppose that $y$ is the exact solution. We say that a general one step method with the step $h$ and ... $Phi$ is convergent if
-$
-forall x in chevron.l a,b chevron.r thick : thick lim_(h arrow.r 0^+) y_n = y(x), thick x_n = x
-$
-]
-
-#definition[Convergence][
-Denote by $e(h)$ the maximal approximation error of a method with step $h$
-$
-e(h) = max_(x_n in chevron.l a,b chevron.r) abs(e(x)), thick x_n = a + h n.
-$
-We say that the method is convergent if
-$
-lim_(h arrow.r 0^+)e(h) = 0.
-$
-]
-
-#remark[][If we can find an error estimate of the total approximation error then the method converges.]
-
-#proof[][
-Let $psi$ be an error estimate. From definition
-$
-abs(e_n) lt.eq psi(h) " and " lim_(h arrow.r 0) psi = 0
-$
-thus
-$
-lim_(h arrow.r 0) abs(e_n) lt.eq lim _(h arrow.r 0) psi = 0.
-$
-]
-
-#lemma[][
-Let $A,B gt.eq 0, N gt.eq 1$ and suppose the following
-$
-abs(xi_(n+1)) lt.eq A abs(xi_n) + B, quad n = 0, 1, dots, N-1
-$
-Then $abs(xi_n)$ can be bound with
-$
-abs(xi_n) lt.eq A^n abs(xi_0) + cases((A^n-1)/(A-1)B quad &: quad A eq.not 1,B n &: quad A = 1)
-$
-]<lemma1>
-
-#proof[][
-
-Start with
-$
-abs(xi_(1)) lt.eq A abs(xi_0) + B\
-abs(xi_(2)) lt.eq A abs(xi_1) + B lt.eq A (A abs(xi_0) + B) + B\
-abs(xi_(3)) lt.eq A abs(xi_2) + B lt.eq A (A (A abs(xi_0) + B) + B) + B = A^3 abs(x_0) + A^2 B + A B + B.
-$
-Generalize for $n$
-$
-abs(xi_n) lt.eq A^n abs(xi_0) + B sum_(i = 0)^(n-1) A^i.
-$
-From the formula for a sum of a geometric series
-$
-abs(xi_n) lt.eq A^n abs(xi_0) + cases((A^n-1)/(A-1)B quad &: quad A eq.not 1,B n &: quad A = 1)
-$
-]
-
-#definition[Big O notation][
-Let $f$ be a real valued function on domain $D$ and let $g$, the comparison function, be a real valued non-negative defined on the same set $D.$ We write
-$
-f(x) = O(g(x)),
-$
-if there exists a real positive constant $M$, such that
-$
-abs(f(x)) lt.eq M g(x) quad forall x in D.
-$
-]
-
-#definition[Speed of convergence][
-Let $e_n$ be the total approximation error at the node $x_n$. If there exists a function $phi(dot.op)$ such that 
-+ $lim_(h arrow.r 0) phi(h) = 0$
-+ $lim_(h arrow.r 0) abs(e_n) = O(phi(h))$
-]
-
-Usually for these methods the function $phi$ is a polynomial.
-
-#definition[Asymptotic error estimate][
-Let $e_n$ be the total approximation error at node $x_n$ and let $eta$ be a real valued function. We say that $eta$ is a asymptotic error estimate if it holds that
-$
-lim_(h arrow.r 0) e_n/eta(h) = 1.
-$
-]
-
-#definition[Local truncation error][
-The local truncation error $tau(y,h)$ is an error we would make if we plugged into the #ref(<general_method>, supplement: "formula") exact values and computed one step. We write
-$
-tau_(i+1)(y,h) := (y(x_(i+1)) - y(x_i))/h - Phi (x_i, y(x_i), h).
-$
-]
-
-#definition[Order of a one-step method][
-Let $L(y,h)$ be the local approximation error of a one-step method with the intergration step $h$. The largest $p$ for which it holds that
-$
-L(y,h) = O(h^(p+1)),
-$
-is called the order of the method.
-]
-
-#theorem[][Let us have a general one-step method of order $p gt.eq 1$, thus for the local approximation error we can write 
-$
-abs(L(y,h)) lt.eq K h^(p+1).
-$
-And assume $Phi$ to be
-+  defined and continuous on
-  $
-  cal(D) = \{(x,y,h): x in chevron.l a, b chevron.r, y in (-infinity, infinity), h in chevron.l 0, h_0 chevron.r\}
-  $
-+ L-Lipschitz in $cal(D)$ in the second argument
-  $
-  abs(Phi(x,y,h) - Phi(x,y^*,h)) lt.eq L abs(y-y^*).
-  $
-Then for the total approximation error it can be said that
-$
-abs(e_n) lt.eq (h^p K)/L (e^(L(x_n -a))-1)
-$
-for all $h$ small enough.
-]
-
-#proof[][
-We know that
-$
-e_0 = y_0 - y(x_0) = 0.
-$
-We also have the equations
-$
-y_(n+1) = y_(n) + h Phi(x_n, y_n, h)\
-y(x_(n+1)) = y(x_n) + h Phi(x_n, y(x_n), h) + h delta_n,
-$
-where
-$
-delta_n = Delta(x_n, y(x_n),h) - Phi(x_n, y(x_n),h),\
-Delta(x, y(x),h) = (y(x+h)-y(x))/h
-$
-Subtracting the second equation from the first
-$
-y_(n+1) -y(x_(n+1)) = y_(n) - y(x_n)+ h Phi(x_n, y_n, h) - h Phi(x_n, y(x_n), h)-\
-quad - h Delta(x_n, y(x_n),h) - h Phi(x_n, y(x_n),h)\
-e_(n+1) lt.eq e_n + h L abs(y_n - y(x_n)) - K h^(p+1) = e_n (1+h L) + K h^(p+1) 
-$
-Using the @lemma1 we obtain
-$
-e_n &lt.eq (1+h L)^n e_0 + K h^(p+1) ((1+h L)^n -1)/(h L) = K h^(p+1) ((1+h L)^n -1)/(h L)lt.eq\
-    &lt.eq K h^(p+1) ((1+h L)^n -1)/(h L) lt.eq K h^p (e^(L h n)-1)/L = K h^p (e^(L(x_n - a))-1)/L
-$
-Yielding the final bound
-$
-e_n lt.eq K h^p (e^(L(x_n - a))-1)/L
-$
-]
-
-
-#definition[Stability][]
-
-#definition[Consistence][
-We say, that a one-step method for the @first_order_ode  is consitent (the discretization reflects the original equation) if
-$
-Phi(x,y,0) = f(x,y), quad x in chevron.l a,b chevron.r, thick y in RR^n,
-$
-or equally if the local truncation error approaches zero with the integration step tending to zero
-$
-tau_i arrow.r 0 " as " h arrow.r 0 quad forall i.
-$
-]
-
-#theorem[Lax convergence theorem][]
-
-#proof[][]
-
-== Runge-Kutta
-
-For Runge-Kutta methods the function $Phi$ looks like
-$
-Phi(x,y,h) = sum_(i=1)^P w_i k_i(x,y,h),
-$
-where
-$
-k_i(x,y,h) = f(x+alpha_i h, y + h sum_(j=1)^(i-1)beta_(i j)k_j(x,y,h)).
-$
-Here $P, w_i, alpha_i, beta_(i j)$ are constants choosen such that the method is of order $p.$
-
-=== Explicit Runge-Kutta
-
-For explicit Runge-Kutta methods the matrix $beta_(i j)$ is strictly lower trianugular.
-
-=== Embedded Runge-Kutta
-
-=== Implicit Runge-Kutta
-
-== Symplectic and energy conservative methods
-
-== Special Second order methods
-
-=== Newmark methods
 
